@@ -1,0 +1,13 @@
+-- 3.1. Забираем у пользователя абсолютно все глобальные права
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'sys_temp'@'localhost';
+
+-- Выдаем права обратно только на базу sakila, ИСКЛЮЧАЯ внесение (INSERT), изменение (UPDATE) и удаление (DELETE).
+-- Оставляем только чтение (SELECT) и управление структурой (CREATE, ALTER, DROP, INDEX и т.д.)
+GRANT SELECT, CREATE, DROP, ALTER, INDEX, REFERENCES, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, EVENT, TRIGGER 
+ON sakila.* TO 'sys_temp'@'localhost';
+
+-- Применяем изменения прав в памяти сервера
+FLUSH PRIVILEGES;
+
+-- 3.2. Запрос на получение обновленного списка прав для sys_temp
+SHOW GRANTS FOR 'sys_temp'@'localhost';
